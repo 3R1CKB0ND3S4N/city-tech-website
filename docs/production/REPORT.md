@@ -44,4 +44,16 @@ GA4 preparado, sem Measurement ID configurado; sem carregamento Google no estado
 
 Quatro rotas verificadas em 1280×900 e 390×844: sem overflow, sem imagens carregadas quebradas, um h1 por página e taxonomia 5/4/7 preservada. Mega-menu abriu/fechou por Escape devolvendo foco; menu mobile navegou e fechou; VFX respondeu a Home/End (0/100). Console de produção sem erros observados. Sem script GA4 e sem sonda de desenvolvimento na página padrão. Contatos conferidos sem enviar mensagens. Screenshot da Home salvo no acervo local. Reduced motion foi revisado no código, sem afirmar teste físico/global do sistema.
 
-Abrir Vercel por último e parar na autenticação. Deploy, URL provisória e auditoria pós-deploy dependem de novo “pode continuar” após essa pausa. Domínio, páginas institucionais adicionais e rebranding permanecem fora do escopo.
+## Publicação e QA público — 2026-10-03
+
+Após autenticação e continuidade autorizadas, publicado em https://city-tech-website.vercel.app, equipe City Hub, repositório privado, main. Node 22 e npm ci definidos em configuração versionada. CI do commit af52575 passou (run 37132323958). SITE_URL configurado para a URL pública; redeploy aplicado. Domínio customizado, DNS e backend não foram adicionados.
+
+339 verificações HTTP sem falhas, incluindo quatro rotas e assets. Canonical correto por rota, sitemap com quatro URLs públicas, robots Disallow /, X-Robots-Tag noindex,nofollow e OG PNG HTTP 200. GA4 ausente. Menus desktop/Escape, navegação mobile/fechamento, VFX Home/End e montagem 100% verificados no site público. Sem overflow nas quatro rotas em 1280×900 e 390×844, um h1 por rota e console sem erros observados. Vídeos carregaram metadados/dados sem erro; reprodução contínua em aparelho físico não foi medida.
+
+| Lighthouse público | Performance | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Mobile | 97 | 100 | 100 | 69 | 2.442 ms | 0 | 71 ms |
+| Desktop | 100 | 100 | 100 | 69 | 566 ms | 0 | 0 ms |
+
+Uma amostra por perfil, Lighthouse 12.8.2/Brave headless, sem tráfego real suficiente para INP de campo. SEO reduzido pelo noindex intencional. Notas não são garantia para todos os dispositivos/redes. Relatórios brutos e imagens de QA permanecem locais. Atualizações posteriores apenas de documentação não alteram o visual ou bundles de runtime.
+

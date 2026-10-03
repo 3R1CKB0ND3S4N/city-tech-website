@@ -77,4 +77,6 @@ Não enviamos textos de formulário, nomes, telefones, e-mails digitados, query 
 
 ## Entrega
 
-Destino previsto: Vercel com Next.js padrão, branch `main`, sem static export e sem GitHub Pages. Nenhum domínio customizado deve ser configurado nesta etapa. A conta/autenticação Vercel é uma etapa do usuário; conexão e deploy só ocorrem após autorização posterior. [DEPLOYMENT](docs/production/DEPLOYMENT.md) descreve o estado e os passos restantes.
+Publicado em **https://city-tech-website.vercel.app** na equipe City Hub, conectado ao repositório privado `3R1CKB0ND3S4N/city-tech-website`, branch `main`. Pushes em main disparam deploy automático. Next.js padrão, Node 22, instalação `npm ci`, build `npm run build`, raiz `./`, sem static export.
+
+`SITE_URL=https://city-tech-website.vercel.app` configurado em Production; `ALLOW_INDEXING=false` em Production e Preview. GA4 sem ID. Nenhum domínio customizado ou DNS alterado. [DEPLOYMENT](docs/production/DEPLOYMENT.md) registra a entrega e [REPORT](docs/production/REPORT.md) os testes públicos.
