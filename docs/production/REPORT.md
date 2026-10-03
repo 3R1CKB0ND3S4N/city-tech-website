@@ -4,9 +4,9 @@
 
 A cópia ativa estava na pasta de trabalho City Tech Website, sem Git próprio: herdava um Git da pasta pessoal, branch master, sem remotes e sem arquivos City Tech rastreados. GitHub Desktop também mostrava Projeto-Hub1; esse repositório não foi alterado, reescrito ou enviado. Não se atribui a ele uma medição de histórico não realizada. O valor relatado de 360 MB não foi tratado como medição confirmada.
 
-Foi criado um Git independente na própria raiz do website, branch main, sem importar histórico. Antes das mudanças foi preservado um snapshot local completo dos fontes/exports/documentos. A pasta anterior ocupava aproximadamente 1,3 GB incluindo dependências, builds e ferramentas. A seleção limpa contém aproximadamente 25,74 MB em Git normal + 12,01 MB de masters LFS. Caches e arquivos de recuperação continuam em disco; isso é redução do conteúdo versionado, não alegação de liberação equivalente de espaço local.
+Foi criado um Git independente na própria raiz do website, branch main, sem importar histórico. Antes das mudanças foi preservado um snapshot local completo dos fontes/exports/documentos. A pasta anterior ocupava aproximadamente 1,3 GB incluindo dependências, builds e ferramentas. A seleção limpa contém aproximadamente 25,74 MB em Git normal + 12,01 MB de masters LFS. O acervo de fontes/exports/documentos antes da limpeza, excluindo dependências/builds/ferramentas, somava 468,73 MB. A pasta .git nova ocupa cerca de 36 MiB, incluindo aproximadamente 11 MiB de objetos LFS. Caches e arquivos de recuperação continuam em disco; isso é redução do conteúdo versionado, não alegação de liberação equivalente de espaço local.
 
-GitHub privado: https://github.com/3R1CKB0ND3S4N/city-tech-website. Publicação do commit e CI são verificadas separadamente ao final deste lote.
+GitHub privado: https://github.com/3R1CKB0ND3S4N/city-tech-website. Código enviado em main; dois objetos LFS (12 MB) enviados com sucesso. CI executada em Linux/Node 22 e concluída com sucesso: https://github.com/3R1CKB0ND3S4N/city-tech-website/actions/runs/37130645437. Instalação, testes, typecheck, build e checagem HTTP realmente executaram. Integridade local LFS passou em git lfs fsck.
 
 LFS validado por listagem e inspeção do pointer no índice: somente dois .blend em assets/source/masters. Nenhum .blend1, .DS_Store, node_modules, build ou render intermediário está no índice. Sequências WebP de runtime foram preservadas (4,13 MB).
 
@@ -20,7 +20,7 @@ Build de produção, TypeScript e dois testes de políticas passaram. 339 rotas/
 
 ## Performance
 
-Lighthouse 12.8.2, navegador Chromium/Brave headless isolado, Next em produção local, mesmas configurações antes/depois, mobile com simulação padrão. Medições pontuais (uma execução por perfil em cada versão), não percentis de campo.
+Lighthouse 12.8.2, navegador Chromium/Brave headless isolado, Next em produção local, mesmas configurações antes/depois, mobile com simulação padrão. Medições pontuais, não percentis de campo: uma execução por perfil antes/depois e uma nova execução mobile após correções de contraste. A segunda medição está explicitada abaixo.
 
 | Perfil | Performance | LCP | CLS | TBT | Transferência inicial | Pedidos |
 |---|---:|---:|---:|---:|---:|---:|
@@ -28,10 +28,11 @@ Lighthouse 12.8.2, navegador Chromium/Brave headless isolado, Next em produção
 | Mobile depois | 98 | 2.335 ms | 0 | 14 ms | 332.150 bytes | 22 |
 | Desktop antes | 100 | 585 ms | 0,0043 | 0 ms | 386.801 bytes | 29 |
 | Desktop depois | 100 | 551 ms | 0 | 0 ms | 332.150 bytes | 22 |
+| Mobile final, após contraste | 97 | 2.562 ms | 0 | 6,5 ms | 332.150 bytes | 22 |
 
 Redução observada de cerca de 14% na transferência inicial. Título continua animado por deslocamento, sem ficar transparente aguardando JS. Manrope preservada com subset latino e preload via next/font/local. Oito imagens cinéticas recebem lazy loading. Nenhum MP4 ou frame da montagem foi solicitado no carregamento inicial, antes ou depois. Three/R3F continuam dinâmicos, fora do carregamento inicial; cinética desktop e luminária usam frameloop demand, DPR máximo 1,5. Mobile mantém interpretação leve. Cache da montagem: 20 desktop / 12 mobile, quatro solicitações simultâneas; carregamento suspenso com aba oculta.
 
-LCP/CLS atingiram as metas nesta amostra. INP real não foi medido: TBT é indicador de laboratório, não substituto de INP. GPU, energia, memória gráfica e aparelhos físicos não foram medidos. Experiências completas após rolagem ainda exigem bytes/decodificação; pós-deploy deve repetir a análise sob rede/CDN reais. Relatórios brutos permanecem locais em docs/production.
+CLS atingiu a meta. LCP variou de 2,335 s a 2,562 s depois dos ajustes: a última amostra ficou ligeiramente acima da meta de 2,5 s, portanto não há garantia de cumprimento em todas as condições. A execução final obteve 100 em acessibilidade e boas práticas; SEO 66 reflete, entre outros critérios, noindex intencional. INP real não foi medido: TBT é indicador de laboratório, não substituto de INP. GPU, energia, memória gráfica e aparelhos físicos não foram medidos. Experiências completas após rolagem ainda exigem bytes/decodificação; pós-deploy deve repetir a análise sob rede/CDN reais. Relatórios brutos permanecem locais em docs/production. Inspeção dos sete MP4 confirmou H.264/yuv420p, sem faixas de áudio. Quatro clipes stock são 720p, cerca de 2,4–2,8 Mb/s; filmes originais são 960×540; montagem de apoio é 960×800. Posters existem e vídeos ativos usam playsInline/preload none. Não se reduziu sua qualidade visual sem evidência de necessidade.
 
 ## SEO, analytics e conteúdo
 
@@ -39,6 +40,8 @@ Identidade/contatos centralizados. E-mail público e WhatsApp preservados. Metad
 
 GA4 preparado, sem Measurement ID configurado; sem carregamento Google no estado padrão. Eventos de contatos, pilares e serviços usam nomes fixos, sem conteúdo digitado. Enhanced Measurement precisa ficar desativado na propriedade antes da ativação para evitar captura automática/duplicação. Não há nova conta Google, domínio, e-mail corporativo ou backend.
 
-## Próxima etapa
+## QA final e próxima etapa
 
-Concluir verificação remota/CI, abrir Vercel por último e parar na autenticação. Deploy, URL provisória e auditoria pós-deploy dependem de novo “pode continuar” após essa pausa. Domínio, páginas institucionais adicionais e rebranding permanecem fora do escopo.
+Quatro rotas verificadas em 1280×900 e 390×844: sem overflow, sem imagens carregadas quebradas, um h1 por página e taxonomia 5/4/7 preservada. Mega-menu abriu/fechou por Escape devolvendo foco; menu mobile navegou e fechou; VFX respondeu a Home/End (0/100). Console de produção sem erros observados. Sem script GA4 e sem sonda de desenvolvimento na página padrão. Contatos conferidos sem enviar mensagens. Screenshot da Home salvo no acervo local. Reduced motion foi revisado no código, sem afirmar teste físico/global do sistema.
+
+Abrir Vercel por último e parar na autenticação. Deploy, URL provisória e auditoria pós-deploy dependem de novo “pode continuar” após essa pausa. Domínio, páginas institucionais adicionais e rebranding permanecem fora do escopo.
