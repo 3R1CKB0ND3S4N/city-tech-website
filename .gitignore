@@ -1,0 +1,38 @@
+# Dependencies, builds and local tools
+node_modules/
+.next/
+.next-dev/
+out/
+coverage/
+.tools/
+.local-archive/
+*.tsbuildinfo
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Source-only experiments / reproducible intermediates
+blender/
+assets/source/blender/
+assets/source/refinement/
+*.blend
+*.blend[0-9]*
+!assets/source/masters/*.blend
+# Historical local reports may contain machine-specific context
+qa/
+docs/archive*/
+docs/refinement/
+docs/production/*.json
+docs/production/*.html
+docs/production/screenshots/
+docs/asset-check.json
+City Tech Website.code-workspace
+
+docs/*.txt
+docs/QA*.md
+docs/*.json
+docs/*.html
+assets/generated/

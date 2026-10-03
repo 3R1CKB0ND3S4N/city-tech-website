@@ -1,0 +1,35 @@
+name: Quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      ALLOW_INDEXING: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false # Blender sources are not needed by the website build.
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Production routes and assets
+        run: |
+          npm start -- --port 3001 > /tmp/city-tech-start.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3001/ > /dev/null; then break; fi
+            sleep 1
+          done
+          BASE_URL=http://127.0.0.1:3001 npm run check:assets

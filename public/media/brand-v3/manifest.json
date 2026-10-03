@@ -1,0 +1,16 @@
+{
+  "frames": 200,
+  "mobileFrames": 101,
+  "desktop": [
+    960,
+    800
+  ],
+  "mobile": [
+    640,
+    534
+  ],
+  "source": "assets/source/masters/city-tech-brand-assembly.blend",
+  "master": "assets/source/masters/city-tech-master.blend",
+  "gate": "docs/production/ASSETS.md",
+  "date": "2026-09-29"
+}
